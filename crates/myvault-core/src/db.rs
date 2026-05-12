@@ -1,5 +1,23 @@
+use crate::error::Result;
+use rusqlite::Connection;
+use std::path::Path;
+
+pub struct MetadataDb {
+    pub(crate) conn: Connection,
+}
+
+impl MetadataDb {
+    pub fn open(path: &Path) -> Result<Self> {
+        let conn = Connection::open(path)?;
+        let db = Self { conn };
+        db.conn.execute_batch(crate::schema::SCHEMA)?;
+        Ok(db)
+    }
+}
+
 #[cfg(test)]
 mod tests {
+    use super::*;
     use tempfile::NamedTempFile;
 
     #[test]
