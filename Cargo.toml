@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "crates/myvault-core",
+    "crates/myvault-cli",
+]
+resolver = "2"

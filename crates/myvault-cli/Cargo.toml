@@ -1,0 +1,17 @@
+[package]
+name = "myvault"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "myvault"
+path = "src/main.rs"
+
+[dependencies]
+myvault-core = { path = "../myvault-core" }
+clap = { version = "4", features = ["derive"] }
+dialoguer = "0.11"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+arboard = "3"
