@@ -9,6 +9,8 @@ path = "src/main.rs"
 
 [dependencies]
 myvault-core = { path = "../myvault-core" }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
 clap = { version = "4", features = ["derive"] }
 dialoguer = "0.11"
 anyhow = "1"
