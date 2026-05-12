@@ -133,6 +133,17 @@ impl MetadataDb {
         )?;
         Ok(())
     }
+
+    pub fn vault_path_for_secret_id(&self, id: i64) -> Result<Option<String>> {
+        self.conn
+            .query_row(
+                "SELECT vault_path FROM secrets WHERE id = ?1",
+                params![id],
+                |r| r.get::<_, String>(0),
+            )
+            .optional()
+            .map_err(Into::into)
+    }
 }
 
 fn row_to_entry(row: &rusqlite::Row) -> rusqlite::Result<SecretEntry> {
