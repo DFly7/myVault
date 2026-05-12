@@ -1,1 +1,1 @@
-// stub: Task 1 scaffold
+pub const SCHEMA: &str = "";
