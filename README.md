@@ -31,7 +31,7 @@ There is **no separate GUI**; `add`, `get`, and `import` use interactive termina
 ## Build & install (from source)
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/DFly7/myVault.git
 cd myVault
 cargo build --release
 ```
